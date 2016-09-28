@@ -34,7 +34,7 @@ If you're an HR software developer, TAS adds a complete, secure multitenant user
  13. [Getting details for the logged in user](#getting-details-for-the-logged-in-user)
  14. [Tenant APIs](#tenant-apis)
  15. [On-behalf Tenant APIs](#on-behalf-tenant-apis)
- 16. [Source of truth Tenant APIs](#source-of-truth-(master-record)-tenant-apis)
+ 16. [Source of truth Tenant APIs](#source-of-truth-tenant-apis)
  17. [Non-source of Tenant APIs](#non-source-of-tenant-apis)
  18. [APIs produced as both SoT and non-SoT](#apis-produced-as-both-sot-and-non-sot)
  19. [Declaring a Tenant API](#declaring-a-tenant-api)
@@ -346,7 +346,7 @@ TAS ensures that any call to an on-behalf API always starts from a valid login s
 
 Apps that produce on-behalf APIs can access the details of the logged in user via the tazzy-saml request header. In the example of **GET /my/applications**, the app producing the API would probably use the logged in candidate's details to directly query the applications database table.
 
-## Source of truth (master record) tenant APIs
+## Source of truth tenant APIs
 
 When your app produces any tenant API it does so either as "source of truth" (SoT), or not (non-SoT).
 
