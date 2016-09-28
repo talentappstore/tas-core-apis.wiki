@@ -289,8 +289,4 @@ Registering an API involves specifying its:
 
 ## On-behalf Tenant APIs
 
-
-
-
-
-
+Tenant APIs in TAS are either anonymous, or on-behalf.
