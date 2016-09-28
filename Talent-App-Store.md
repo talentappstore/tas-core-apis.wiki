@@ -219,6 +219,78 @@ For example, tenants might map their principal types to identity providers like 
 * RealMe. Since acme is an NZ public sector organization, RealMe is allowed. Marked as internal if they have an *@acme.com email.
 * LinkedIn. Marked as internal if they have an *@acme.com email. Marked as alumni if they are in the LinkedIn group 'Official ACME alumni group'
 
+## Protecting a web page with SSO
+
+TAS allows you to protect, behind SSO, any web resources that your app serves from a tenant subdomain.
+
+To protect your app with SSO:
+
+1. Link your app to a principal type. Now, by default, all resources are protected by SSO - i.e. your app is completely secured.
+2. Now enter a pattern into the proxy for each set of resources that you want to white-list - i.e., allow access by visitors who are not logged in.
+
+Patterns match URLs using the following rules:
+
+* ? matches one character
+* * matches zero or more characters
+* ** matches zero or more directories in a path
+
+Examples:
+* /index.html - matches /index.html only
+* /public/* - matches all resources in the /public directory
+* /public/*.jsp - matches all .jsp files in the /public directory
+* /public/**/*.jsp - matches all .jsp files in the /public directory or any subdirectory thereof
+* /public/t?st.jsp - matches /public/test.jsp but also /public/tast.jsp or /public/txst.jsp
+* / - matches the home page, e.g. https://acme.theapp.com or https://acme.theapp.com/
+* /**/* - matches everything (negates SSO, so not useful)
+
+## Getting details for the logged in user
+
+Whenever a user arrives at an SSO-protected web resource in your app, their request will include the "tazzy-saml" request header, which identifies the SAML assertion that the user authenticated with. The SAML assertion is a large XML object containing attributes describing the logged in user such as their name and email address.
+
+Your app can pass the tazzy-saml value to a helper API in order to directly access the SAML assertion itself.
+
+Your app should attach request headers as below:
+
+**tazzy-secret**
+Your app's secret key.
+**tazzy-tenant**
+The tenant the outgoing API call is for.
+For example:
+
+### Response
+
+If you just need the well-known SAML personal details and roles attributes, then you may find it easier to use a different helper API to give you just these details parsed into a JSON object.
+
+Personal detail attributes are named "tas.personal.*", and hold the user's given (first) name, family (last) name, email and image. These might be useful for the app to customise web pages (e.g., "Welcome, Fred Bloggs"), and/or to populate user records (e.g. when doing just-in-time provisioning of users when they first log in). These attributes are of type string.
+
+Role attributes named "tas.role.*" hold the user's membership of a given role. These might be useful for the app to do user-based authentication checks, e.g. is this person allowed to see this web page? And if so, what menu items should they see?
+
+The tazzy-saml request header will always be passed in to SSO-protected web resources in your app.
+
+It may also be passed in to non-protected web pages, if the user (a) previously visited a protected page, and (b) their SAML assertion from that visit has not expired.
+
+### Response
+
+## Tenant APIs
+
+The RESTful APIs (like GET /jobs) that apps consume and produce on each other are called tenant APIs.
+
+TAS is an open platform, and there is no single, definitive, sanctioned set of tenant APIs. Any developer can register tenant APIs, and any app can produce or consume any tenant APIs, regardless of who has registered them. Of course using existing, popular APIs rather than defining your own will make your app more widely useful.
+
+Any tenant API that you register must be provided under an open source license, so that other developers can freely use your API in their apps without legal encumberance.
+
+Registering an API involves specifying its:
+
+* URI template, e.g. /openings
+
+* supported http methods, e.g. POST, HEAD, GET, DELETE, etc.
+
+* whether the API is on-behalf or not (anonymous)
+
+## On-behalf Tenant APIs
+
+
+
 
 
 
