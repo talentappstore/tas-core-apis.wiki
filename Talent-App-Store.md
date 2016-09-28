@@ -8,6 +8,8 @@ We quickly heard from our customers that TAS should be opened to all HR software
 
 If you're an HR software developer, TAS adds a complete, secure multitenant user identity and RESTful API layer to your software in a few minutes. You develop your app in any technology you want, and host it wherever you like. Once your app is complete, any of the hundreds of TAS tenants can click to install it into their HR technology stack in seconds - without any involvement from you.
 
+# Table of Contents
+[What is Talent App Store](https://github.com/talentappstore/tas-core-apis/wiki/Talent-App-Store/_edit#what-is-talent-app-store)
 # Concepts
 
 To the app developer, TAS works like this:
