@@ -303,3 +303,32 @@ For example if your app that consumes **GET /applications** is hacked, the attac
 
 On the other hand if your app that consumes **GET /my/applications** is hacked, the attacker only has access to the details of any candidate who actually logs into your app during the period that it is hacked (or technically, since on behalf API calls can be chained, who logs into some other app that makes an on behalf API call into your app while it is hacked). This greatly reduces the security exposure to the tenant in the event of a successful attack. In a large organization, the difference could be between a breach of millions of people's personal data against a few hundred or thousand.
 
+TAS ensures that any call to an on-behalf API always starts from a valid login somewhere up the chain. There is no way for an app to forge the logged in identity.
+
+Apps that produce on-behalf APIs can access the details of the logged in user via the tazzy-saml request header. In the example of **GET /my/applications**, the app producing the API would probably use the logged in candidate's details to directly query the applications database table.
+
+## Source of truth (master record) tenant APIs
+
+When your app produces any tenant API it does so either as "source of truth" (SoT), or not (non-SoT).
+
+Producing an API as source of truth means that your app is acting as the definitive source (i.e., the master record) for that API.
+
+There are many natural sources of truth in HR apps, e.g. for job openings, candidates, job applications, job board postings, onboardings events, employee referrals, etc.
+
+Since there can be only one master record, a tenant can only install one app that acts as source of truth for a given API.
+
+For example, an app like an applicant tracking system would probably produce the tenant API **GET /candidates** as source of truth, since it holds the master table for all of the tenant's candidates.
+
+It is usually easier for other apps to consume SoT APIs. For example any app that wants a list of all candidates simply consumes **GET /candidates** - it does not need to know which app actually produces the API, or deal with somehow merging multiple sets of candidates, dealing with duplicates, etc.
+
+## Non-source of truth APIs
+
+APIs can also be produced as non-source of truth (non-SoT).
+
+A tenant can install multiple apps that produce a given API, as long as they all do so as non-SoT.
+
+For example, the tenant API **POST /jobs/{job}/deltaPings** can be produced by any app that wants to be alerted about changes to the tenant's jobs. This could include many apps - e.g. a job board app, a job alerts email app, a mobile push app that sends new jobs to a candidate's smart watch, etc.
+
+Each of those apps would produce **POST /jobs/{job}/deltaPings** as non-SoT. This allows them all to coexist at a single tenant.
+
+
