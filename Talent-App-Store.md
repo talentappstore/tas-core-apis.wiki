@@ -9,7 +9,40 @@ We quickly heard from our customers that TAS should be opened to all HR software
 If you're an HR software developer, TAS adds a complete, secure multitenant user identity and RESTful API layer to your software in a few minutes. You develop your app in any technology you want, and host it wherever you like. Once your app is complete, any of the hundreds of TAS tenants can click to install it into their HR technology stack in seconds - without any involvement from you.
 
 # Table of Contents
-[What is Talent App Store](https://github.com/talentappstore/tas-core-apis/wiki/Talent-App-Store/_edit#what-is-talent-app-store)
+1. What is Talent App Store 
+
+1. Concepts
+1.  How it works
+1.  What it's not
+
+1. Pricing & Commercials
+1. Building an app
+1.  Defining an app
+1.  Creating a Tenant
+1.  Installing an app
+1.  Deploying an app behind the proxy
+1.  Producing a web page
+1.  Base domain resources
+1.  Tenant-specific resources
+1.  Core APIs
+1.  Producing a core-out API
+1.  Consuming a core-in API
+1.  Installing an identity app
+1.  Protecting a web page with SSO
+1.  Getting details for the logged in user
+1.  Tenant APIs
+1.  On-behalf Tenant APIs
+1.  Source of truth Tenant APIs
+1.  Non-source of Tenant APIs
+1.  APIs produced as both SoT and non-SoT
+1.  Declaring a Tenant API
+1.  Producing a Tenant API
+1.  Consuming a Tenant API
+1.  Consuming a Tenant API as non-SoT
+
+    [Security](#security)
+
+
 # Concepts
 
 To the app developer, TAS works like this:
