@@ -35,7 +35,7 @@ If you're an HR software developer, TAS adds a complete, secure multitenant user
  14. [Tenant APIs](#tenant-apis)
  15. [On-behalf Tenant APIs](#on-behalf-tenant-apis)
  16. [Source of truth Tenant APIs](#source-of-truth-tenant-apis)
- 17. [Non-source of Truth Tenant APIs](#non-source-of-truth-tenant-apis)
+ 17. [Non-source of Truth Tenant APIs](#non-source-of-truth-apis)
  18. [APIs produced as both SoT and non-SoT](#apis-produced-as-both-sot-and-non-sot)
  19. [Declaring a Tenant API](#declaring-a-tenant-api)
  20. [Producing a Tenant API](#producing-a-tenant-api)
