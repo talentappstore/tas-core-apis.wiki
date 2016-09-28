@@ -190,8 +190,8 @@ The URLs for tenant-specific pages (typically most pages in your app) must use a
 The proxy will handle this incoming web request by (after checking whether the resource is SSO protected) forwarding it to your app (the upstream), with the path preserved. So in this example if your app was sitting upstream of the proxy at 210.45.21.6, then the proxy would:
 
 1. forward the above request to 210.45.21.6/index.html
-2. attach the "tazzy-secret" request header, with the secret key of your app (which you must confirm)
-3. attach the "tazzy-tenant" request header, with a value of "acme"
+2. attach the "**tazzy-secret**" request header, with the secret key of your app (which you must confirm)
+3. attach the "**tazzy-tenant**" request header, with a value of "acme"
 Your app should usually adjust its behaviour based on the incoming tazzy-tenant header, e.g. select data from its customers table for that tenant.
 
 ## Core APIs
@@ -214,11 +214,15 @@ The proxy handles the incoming request by performing all required security check
 
 Your app sees request headers as below:
 
-````
+
 **tazzy-secret**
 Should contain your app's secret key - reject any traffic that does not.
-````
+
 To produce a core-out API, mount your endpoint at /tas/core/{uri} within your app's code. For example:
+````
+# produce the core-out API POST /tenants/{tenant}
+Put your endpoint at: /tas/core/tenants/{tenant}
+````
 
 ## Consuming a core-in API
 
@@ -226,14 +230,39 @@ Core-in APIs are where an app makes an API call against the TAS core.
 
 For example, an app might call **GET /tenants/{tenant}** to fetch the tenant's logo.
 
-The core-in APIs are listed at http://talentappstore.github.io/tas-core-apis/generated/coreIn.raml.html.
+The core-in APIs are listed at [http://talentappstore.github.io/tas-core-apis/generated/coreIn.raml.html](http://talentappstore.github.io/tas-core-apis/generated/coreIn.raml.html).
 
-Your app consumes core-in APIs at the location **<appname>.out.tazzy.io/core/{api}**
+Your app consumes core-in APIs at the location **.out.tazzy.io/core/{api}**
 
 Your app should attach request headers as below:
 
 **tazzy-secret**
 Your app's secret key.
+
+````
+# as the app "jobboard",
+# make a core API call to find out which installed apps produce GET /jobs (as non-SoT)
+# for the installed tenant "acme"
+
+curl -H "tazzy-secret: gjKUy7Y7Ehy0KgE32" \
+https://jobboard.out.tazzy.io/core/routes/acme/jobboard?apiDev=tas&api=%2fjobs&sot=false
+
+Response:
+{
+  "producingAppInstalls": [
+      {
+        "appDeveloper": "tas",
+        "app": "simpleats",
+        ...
+      },
+      {
+        "appDeveloper": "greenjobs",
+        "app": "hospoats",
+         ...
+      }
+   ]
+}
+````
 
 ## Installing an identity app
 
@@ -300,9 +329,27 @@ Your app's secret key.
 **tazzy-tenant**
 The tenant the outgoing API call is for.
 For example:
+````
+# as the app "jobboard",
+# (which uses SSO as linked to the principal type "user"),
+# make a helper API call to get the SAML assertion for the logged in user as passed in an incoming tazzy-saml header
+# for the installed tenant "acme"
 
+curl -H "tazzy-secret: gjKUy7Y7Ehy0KgE32" -H "tazzy-tenant: acme" \
+https://jobboard.out.tazzy.io/core/tenants/assertions/byKey/1004647845538
+````
 ### Response
-
+````
+<saml:Attribute NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified" Name="tas.personal.givenName">
+  <saml:AttributeValue xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xs:string">Fred</saml:AttributeValue>
+</saml:Attribute>
+<saml:Attribute NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified" Name="tas.personal.familyName">
+  <saml:AttributeValue xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xs:string">Bloggs</saml:AttributeValue>
+</saml:Attribute>
+<saml:Attribute NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified" Name="tas.role.internal">
+  <saml:AttributeValue xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xs:boolean">true</saml:AttributeValue>
+</saml:Attribute>
+````
 If you just need the well-known SAML personal details and roles attributes, then you may find it easier to use a different helper API to give you just these details parsed into a JSON object.
 
 Personal detail attributes are named "tas.personal.*", and hold the user's given (first) name, family (last) name, email and image. These might be useful for the app to customise web pages (e.g., "Welcome, Fred Bloggs"), and/or to populate user records (e.g. when doing just-in-time provisioning of users when they first log in). These attributes are of type string.
@@ -313,7 +360,28 @@ The tazzy-saml request header will always be passed in to SSO-protected web reso
 
 It may also be passed in to non-protected web pages, if the user (a) previously visited a protected page, and (b) their SAML assertion from that visit has not expired.
 
+````
+# as the app "jobboard",
+# (which uses SSO as linked to the principal type "user"),
+# make a core in API call to parse the well-known attributes from the SAML assertion for the logged in user
+# for the installed tenant "acme"
+curl -H "tazzy-secret: gjKUy7Y7Ehy0KgE32" -H "tazzy-tenant: acme" \
+    https://jobboard.out.tazzy.io/core/tenants/assertions/byKey/1004647845538/json
+````
+
 ### Response
+````
+{
+    "nameID": "frank@ibm.com",
+    "entityID": "some other SAML info",
+    "tas.personal.givenName": "Fred",
+    "tas.personal.familyName": "Bloggs",
+    "tas.personal.email": "fredbloggs@gmail.com",
+    "tas.roles": [
+        "internal"
+    ]
+}
+````
 
 ## Tenant APIs
 
@@ -404,6 +472,13 @@ The tenant the incoming traffic is for.
 **Authorization**
 The incoming OAuth token. If the API you are producing is on-behalf, this includes details of the logged in principal in the sub field. To access details of the token, your app can call the /helper/parsedOAuthToken endpoint.
 
+````
+# produce the API GET /jobs/{job}
+# as defined by the developer "tas"
+
+Your endpoint should be mounted at: /tas/devs/tas/jobs/{job}
+````
+
 ## Consuming a tenant API
 
 Source of Truth (SoT) tenant APIs can be consumed at **<appname>.out.tazzy.io/devs/{dev}{api}**
@@ -420,9 +495,30 @@ When consuming an on-behalf API, and your app is a web server, pass the same taz
 **Authorization**
 When consuming an on-behalf API, and your app is an API server, pass the same Authorization value that was passed into your app in a request for one of its on-behalf tenant APIs (i.e. on-behalf chaining).
 
+````
+# as the app "jobboard",
+# and acting for tenant "acme",  
+# call the API GET /jobs/{job}
+# as defined by the developer "tas"
+
+curl -H "tazzy-secret: gjKUy7Y7Ehy0KgE32" -H "tazzy-tenant: acme" \
+    http://jobboard.out.tazzy.io/devs/tas/jobs/1001
+````
+
 ## Consuming a tenant API as non-SOT
 
 When an API is produced by multiple apps (as indicated by GET /routes), a specific target app must also be specified - i.e. the API appears at **<appname>.out.tazzy.io/apps/{app}/devs/{dev}{api}**
+
+````
+# as the app "jobboard",
+# and acting on behalf of tenant "acme",
+# call the API GET /jobs/1001
+# as defined by the developer "tas"
+# and as produced by the app "greenjobs"  
+
+curl -H "tazzy-secret: gjKUy7Y7Ehy0KgE32" -H "tazzy-tenant: acme" \
+    http://jobboard.out.tazzy.io/apps/greenjobs/devs/tas/jobs/1001
+````
 
 # Security
 
