@@ -51,6 +51,8 @@ If you're an HR software developer, TAS adds a complete, secure multitenant user
 
 To the app developer, TAS works like this:
 
+[https://github.com/talentappstore/tas-core-apis/blob/master/docs/images/multitenant.png|alt=multitenant]
+
 You define your app at [developer.talentappstore.com](developer.talentappstore.com), including details of each RESTful API that your app consumes or produces.
 
 You code your app in any programming language, and host it on the hosting platform of your choice.
