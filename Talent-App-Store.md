@@ -159,5 +159,66 @@ Core APIs are the only type of API call that your app gets billed for. There is 
 
 There are two types of core APIs - core-in and core-out.
 
+## Producing a core-out API
+
+Core-out APIs are where the TAS core calls an API on an app. For example, whenever a new tenant installs your app, the TAS core calls the core-out API call **POST /tenants/{tenant}** on your app, to alert it that it has a new customer. Your app might respond by inserting a row into its internal customers table.
+
+Likewise when a tenant uninstalls your app, your app will receive the core-out API call **DELETE /tenants/{tenant}**. Your app might delete from the customers table, destroy a docker container hosting the tenant's non-multitenant software, etc.
+
+The core-out APIs are detailed at [http://talentappstore.github.io/tas-core-apis/generated/coreOut.raml.html](http://talentappstore.github.io/tas-core-apis/generated/coreOut.raml.html).
+
+The proxy handles the incoming request by performing all required security checks, and then passing the call through to your endpoint.
+
+Your app sees request headers as below:
+
+**tazzy-secret**
+Should contain your app's secret key - reject any traffic that does not.
+
+To produce a core-out API, mount your endpoint at /tas/core/{uri} within your app's code. For example:
+
+## Consuming a core-in API
+
+Core-in APIs are where an app makes an API call against the TAS core.
+
+For example, an app might call **GET /tenants/{tenant}** to fetch the tenant's logo.
+
+The core-in APIs are listed at http://talentappstore.github.io/tas-core-apis/generated/coreIn.raml.html.
+
+Your app consumes core-in APIs at the location **<appname>.out.tazzy.io/core/{api}**
+
+Your app should attach request headers as below:
+
+**tazzy-secret**
+Your app's secret key.
+
+## Installing an identity app
+
+If you're familiar with identity concepts and single sign on, you'll know that SSO platforms typically require that users, before they can use an app (i.e. a service provider or SP in the SAML vernacular), must first authenticate via an identity provider (IdP) such as Active Directory.
+
+For employee-facing apps, this works great. When someone is first hired, a common integration is to create a record for them in the corporate IdP. From their first day on the job, the employee can log in and start using apps.
+
+However in the world of HR software, things are more complex. We don't just have users - we also have candidates (and other classes of people as well). Just like users, candidates also need SSO (for example to seamlessly use a recruitment app, an assessment app, an automated job alerts app, etc.). But unlike users, candidates are not pre-existing in a single IdP - they might in fact create identities on the fly, by authenticating using an email address, or a Google, Facebook or LinkedIn account. Or in another common real-world case, they might authenticate as a candidate using the corporate IdP, and in doing so be treated as a special type of candidate - an internal.
+
+TAS refers to these different classes of people as **principal types**.
+
+The principal type acts as a boundary between your app and the tenant. Your apps deal in principal types (for example, your app requires that someone log in as a candidate before seeing certain web pages); tenants map those principal types to their own, specific IdPs (for example, the tenant says that a candidate is anyone who logs in via Google or LinkedIn).
+
+TAS acts as a SAML proxy, so that no matter how complex the tenant's identity mappings are, your app (the SP) thinks it is working against a single IdP.
+
+For example, developers might map their apps to principal types like this:
+
+* a job board app might be SSO protected by **candidate**
+* a talent pool search app might be SSO protected by **user**
+* an app for sourcing candidates through recruitment agencies might be SSO protected by **agency**
+* an app for applying for jobs might make an API call like GET /applications on behalf of a specific **candidate**
+
+For example, tenants might map their principal types to identity providers like this (in this example, the **candidate **principal type):
+
+* Corporate IdP, e.g. Active Directory. Everyone like this gets the internal role.
+* Backdoor IdP - these people log in at a dialogue presented by TAS, but the TAS delegates the password checking to some database of identities (e.g. the users table of an ATS)
+* RealMe. Since acme is an NZ public sector organization, RealMe is allowed. Marked as internal if they have an *@acme.com email.
+* LinkedIn. Marked as internal if they have an *@acme.com email. Marked as alumni if they are in the LinkedIn group 'Official ACME alumni group'
+
+
 
 
