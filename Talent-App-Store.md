@@ -210,9 +210,10 @@ The proxy handles the incoming request by performing all required security check
 
 Your app sees request headers as below:
 
+````
 **tazzy-secret**
 Should contain your app's secret key - reject any traffic that does not.
-
+````
 To produce a core-out API, mount your endpoint at /tas/core/{uri} within your app's code. For example:
 
 ## Consuming a core-in API
