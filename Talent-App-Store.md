@@ -56,3 +56,70 @@ TAS is not an IdP (identity provider) like OpenAM, WSO2 or OneLogin. TAS allows 
 
 TAS is not an API gateway, like Mashape Kong or Axway. Since API calls flow directly between apps, and do not pass through TAS, you might still want to place your app behind some API gateway to achieve rate limiting, analytics/metrics capture and logging, security filtering (checking the content on incoming messages for attacks), or redirection/traffic routing to different endpoints in your own infrastructure depending on the sender or the request. TAS does provide API gateway behaviour related to access control, for example the context for verifying OAuth tokens.
 
+# Building an App
+
+This section describes the basics of building an app.
+
+## Defining an app
+
+The first step in developing an app is to define it at [https://developer.talentappstore.com](https://developer.talentappstore.com).
+
+First, create your developer account.
+
+[screenshot]
+
+Second, define your app. At this stage you'll just need to give it a name and shortcode.
+
+[screenshot]
+
+You haven't written any code yet, but your app is ready to be installed (it just won't do anything much). Its not publicly listed, so no-one but you can see it.
+
+## Creating a tenant
+
+Log in to [https://www.talentappstore.com](https://www.talentappstore.com) and create an account.
+
+[screenshot]
+
+Next, create a tenant.
+
+[screenshot]
+
+After creating the tenant, you'll see the installed apps for your tenant. You'll see that TAS has installed a couple of apps for you - the storefront (even this is an app), and an identity app.
+
+You can now browse the available apps in the store. You can see publicly listed apps and your own apps (i.e., those apps created by a developer with the same account as the tenant).
+
+[screenshot]
+
+## Installing an app
+
+Go to the storefront for your tenant.
+
+You can now browse the available apps in the store.
+
+Click on the app you want to install. You'll see a page showing you the APIs that the app will produce and consume.
+
+[screenshot]
+
+Click to complete the installation.
+
+[screenshot]
+
+You can uninstall the app, then reinstall it again if you like.
+
+## Deploying an app behind the proxy
+
+Securely producing or consuming APIs or performing SSO in a multitenanted environment like TAS is complex, involving HMAC, OAuth, and SAML, and associated cryptographic processing. Some platforms use SDKs, or libraries, to shield your application code from this sort of complexity.
+
+However a design goal for TAS is to support every platform and programming language, not just a selected few.
+
+So instead of SDKs, TAS provides you with an easily installable network proxy appliance. You adjust your networking so that your app "sits behind" the proxy. The proxy intercepts incoming API calls and web requests to your app, and verifies and enforces security. Likewise, outgoing API calls from your app flow through the proxy, which attaches security information (e.g. the Authorization request header).
+
+The TAS proxy can be hosted locally (e.g. in a docker container hosted adjacent to your app) or for convenience TAS provides a hosted implementation at [http://tazzy.io](http://tazzy.io).
+
+The hosted proxy provides the fastest and easiest way to get apps up and running. The hosted proxy is definitely not suitable for production however - before your app hits the big time, you'll need to run the proxy locally, both for security and performance reasons.
+
+Using the hosted proxy helps you get building your app quickly in another way too - you can use its domain ([tazzy.io](tazzy.io)) to front end your app, meaning you don't even need to buy a domain just yet (of course you'll want to sooner or later, along with an SSL cert).
+
+[screenshot of [tazzy.io](tazzy.io)]
+
+
