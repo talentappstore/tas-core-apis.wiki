@@ -301,5 +301,5 @@ On-behalf APIs are inherently safer and expose tenants to less risk in the event
 
 For example if your app that consumes **GET /applications** is hacked, the attacker potentially has access to the tenant's entire candidate database. That might include the personal information of tens or hundreds of thousands of people who expressed interest in a job at the tenant at any time over a period of years.
 
-On the other hand if your app that consumes **GET /my/applications** is hacked, the attacker only has access to the details of any candidate who actually logs into your app during the period that it is hacked (or technically, since on behalf API calls can be chained, who logs into some other app that makes an on behalf API call into your app while it is hacked). 
+On the other hand if your app that consumes **GET /my/applications** is hacked, the attacker only has access to the details of any candidate who actually logs into your app during the period that it is hacked (or technically, since on behalf API calls can be chained, who logs into some other app that makes an on behalf API call into your app while it is hacked). This greatly reduces the security exposure to the tenant in the event of a successful attack. In a large organization, the difference could be between a breach of millions of people's personal data against a few hundred or thousand.
 
