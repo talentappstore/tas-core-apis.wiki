@@ -101,6 +101,8 @@ TAS is not an API gateway, like Mashape Kong or Axway. Since API calls flow dire
 
 This section describes the basics of building an app.
 
+[[https://github.com/talentappstore/tas-core-apis/blob/master/docs/images/buildinganapp.png]]
+
 ## Defining an app
 
 The first step in developing an app is to define it at [https://developer.talentappstore.com](https://developer.talentappstore.com).
@@ -428,6 +430,7 @@ In iceberg-like fashion, 90% of what TAS does is hidden from the developer, and 
 
 At the API level, your app must declare explicitly each RESTful API that it consumes or produces. TAS uses this information to give tenants absolute insight into what your app is able to do, just like the apps permission list you see when installing a native app on your phone.
 
+[[https://github.com/talentappstore/tas-core-apis/blob/master/docs/images/appinout.png]]
 
 Any tenant installing your app can be confident that its physically impossible for your app to call any other APIs (like **DELETE /candidates** for example).
 
