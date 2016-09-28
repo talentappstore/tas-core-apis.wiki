@@ -14,7 +14,7 @@ If you're an HR software developer, TAS adds a complete, secure multitenant user
 
 [Concepts](#concepts)
  1.  [How it works](#how-it-works)
- 2.  [What it's not](#what-it's-not)
+ 2.  [What it's not](#what-it&#39;s-not)
 
 [Pricing & Commercials](#pricing-&-commercials)
 [Building an app](#building-an-app)
