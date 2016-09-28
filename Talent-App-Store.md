@@ -119,6 +119,8 @@ You haven't written any code yet, but your app is ready to be installed (it just
 
 ## Creating a tenant
 
+For your app to make consume or produce API calls to/from other apps, it must first be installed at a tenant. Most likely you’ll want to create your own tenant for development and testing.
+
 Log in to [https://www.talentappstore.com](https://www.talentappstore.com) and create an account.
 
 [screenshot]
@@ -192,6 +194,7 @@ The proxy will handle this incoming web request by (after checking whether the r
 1. forward the above request to 210.45.21.6/index.html
 2. attach the "**tazzy-secret**" request header, with the secret key of your app (which you must confirm)
 3. attach the "**tazzy-tenant**" request header, with a value of "acme"
+
 Your app should usually adjust its behaviour based on the incoming tazzy-tenant header, e.g. select data from its customers table for that tenant.
 
 ## Core APIs
@@ -246,8 +249,11 @@ Your app's secret key.
 
 curl -H "tazzy-secret: gjKUy7Y7Ehy0KgE32" \
 https://jobboard.out.tazzy.io/core/routes/acme/jobboard?apiDev=tas&api=%2fjobs&sot=false
+````
 
 Response:
+
+````
 {
   "producingAppInstalls": [
       {
