@@ -331,4 +331,64 @@ For example, the tenant API **POST /jobs/{job}/deltaPings** can be produced by a
 
 Each of those apps would produce **POST /jobs/{job}/deltaPings** as non-SoT. This allows them all to coexist at a single tenant.
 
+## APIs produced as both SoT and non-SoT
 
+Often it makes sense for a tenant to install one app that produces an API as SoT, and multiple apps that produce the same API as non-SoT.
+
+For example, a tenant may install:
+
+* an ATS app that produces **GET /categories** as SoT (since the tenant has a single set of job skills that apply to their business, like IT, Finance, Marketing, etc.)
+
+* a number of job board apps that produce **GET /categories** as non-SoT (since each job board has its own distinct set of skills, unique to that board rather than to any single tenant)
+
+A tenant might then install a mapper app that would maintain mappings between the tenant's categories, and the categories of each job board the tenant posts their jobs to. The mapper app would consume the **GET /categories** API as SoT and as non-SoT.
+
+## Declaring that your app produces a tenant API
+
+TBD
+
+## Producing a tenant API
+
+Inside your app's code, mount your tenant API endpoint at /tas/devs/{dev}{api}.
+
+Your app sees request headers as below:
+
+**tazzy-secret**
+Should contain your app's secret key - reject any traffic that does not.
+**tazzy-tenant**
+The tenant the incoming traffic is for.
+**Authorization**
+The incoming OAuth token. If the API you are producing is on-behalf, this includes details of the logged in principal in the sub field. To access details of the token, your app can call the /helper/parsedOAuthToken endpoint.
+
+## Consuming a tenant API
+
+Source of Truth (SoT) tenant APIs can be consumed at **<appname>.out.tazzy.io/devs/{dev}{api}**
+
+Your app should attach request headers as below:
+
+**tazzy-secret**
+Your app's secret key.
+**tazzy-tenant**
+The tenant the outgoing API call is for.
+**tazzy-saml**
+When consuming an on-behalf API, and your app is a web server, pass the same tazzy-saml value that was passed into your app in a request for one of its SSO-protected web pages.
+
+**Authorization**
+When consuming an on-behalf API, and your app is an API server, pass the same Authorization value that was passed into your app in a request for one of its on-behalf tenant APIs (i.e. on-behalf chaining).
+
+## Consuming a tenant API as non-SOT
+
+When an API is produced by multiple apps (as indicated by GET /routes), a specific target app must also be specified - i.e. the API appears at **<appname>.out.tazzy.io/apps/{app}/devs/{dev}{api}**
+
+# Security
+
+In iceberg-like fashion, 90% of what TAS does is hidden from the developer, and a very large part of that 90% is to do with security. TAS is designed for today's hostile world where every online system is constantly under attack, and even other apps within TAS must be treated as potentially malicious.
+
+At the API level, your app must declare explicitly each RESTful API that it consumes or produces. TAS uses this information to give tenants absolute insight into what your app is able to do, just like the apps permission list you see when installing a native app on your phone.
+
+
+Any tenant installing your app can be confident that its physically impossible for your app to call any other APIs (like **DELETE /candidates** for example).
+
+At the network level, all API calls in or out of your app are protected by HMAC or OAuth, though your app's code is entirely shielded from this by the proxy.
+
+At the identity level, TAS abstracts industry standard SAML authentication so you can protect any part of your app's user interface with single sign on (SSO). If you've engaged in discussions with the IT security folk at your enterprise, you'll know this is just what they are increasingly demanding. The complexities of acting as a SAML service provider are dealt with by the TAS proxy, and entirely hidden from your app.
