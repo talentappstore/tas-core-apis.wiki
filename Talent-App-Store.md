@@ -291,6 +291,11 @@ Registering an API involves specifying its:
 
 Tenant APIs in TAS are either anonymous, or on-behalf.
 
-Anonymous APIs are just standard APIs. For example, the GET /applications API might provide a list of job applications. Any app that consumes GET /applications gains access to every job application ever made to the tenant. A tenant would probably think carefully before installing any app that consumes GET /applications because of the wide access they are granting.
+Anonymous APIs are just standard APIs. For example, the **GET /applications** API might provide a list of job applications. Any app that consumes GET /applications gains access to every job application ever made to the tenant. A tenant would probably think carefully before installing any app that consumes **GET /applications** because of the wide access they are granting.
+
+On-behalf APIs are associated with a logged in user. Their URIs often include "me", "my" or "this".
+
+For example, the GET /my/applications API might provide the list of job applications as made just by the logged in candidate.
+
 
 
