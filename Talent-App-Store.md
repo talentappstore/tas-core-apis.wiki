@@ -122,4 +122,42 @@ Using the hosted proxy helps you get building your app quickly in another way to
 
 [screenshot of [tazzy.io](tazzy.io)]
 
+## Producing a web page
+
+Once your app is hosted behind the proxy, you are ready to produce a web page. All web resources served by your app are either tenant-specific or base domain.
+
+## Base domain resources
+
+Although your app is multitenanted, it may host non-tenant specific content at the base domain. Some developers choose to host static content (CSS files, Javascript files, images etc.) at the base domain since it is cookie free (at least for TAS cookies), making requests more network efficient. For example, CSS might be located at:
+
+[myapp.in.tazzy.io/resources/style.css](myapp.in.tazzy.io/resources/style.css)
+
+If your app finds the tazzy-tenant header is missing, this indicates a request for a base domain resource.
+
+Your app cannot protect any base domain resources with SSO (since SSO is tailored for the tenant, and there is no tenant).
+
+Your app can of course apply any other protection it wants (e.g. basic auth, pure SAML), but this takes place entirely outside TAS.
+
+## Tenant-specific resources
+
+The URLs for tenant-specific pages (typically most pages in your app) must use a subdomain built by prefixing the tenant name onto the base domain, like this (for tenant "acme"):
+
+[acme.myapp.in.tazzy.io/index.html](acme.myapp.in.tazzy.io/index.html)
+
+The proxy will handle this incoming web request by (after checking whether the resource is SSO protected) forwarding it to your app (the upstream), with the path preserved. So in this example if your app was sitting upstream of the proxy at 210.45.21.6, then the proxy would:
+
+1. forward the above request to 210.45.21.6/index.html
+2. attach the "tazzy-secret" request header, with the secret key of your app (which you must confirm)
+3. attach the "tazzy-tenant" request header, with a value of "acme"
+Your app should usually adjust its behaviour based on the incoming tazzy-tenant header, e.g. select data from its customers table for that tenant.
+
+## Core APIs
+
+Core APIs are between the TAS core and an app. They are fixed, relatively few in number and defined by TAS itself, and used primarily for housekeeping.
+
+Core APIs are the only type of API call that your app gets billed for. There is no charge for API calls between apps, i.e. tenant APIs. However to make a tenant API call, under the covers the proxy may need to make a core API call on your app's behalf to fetch an OAuth token, so you may still incur a charge.
+
+There are two types of core APIs - core-in and core-out.
+
+
 
