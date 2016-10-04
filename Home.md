@@ -2,7 +2,7 @@
 
 [Talent App Store](www.talentappstore.com) is an open platform where customers can install pre-integrated Human Resources SaaS microservices - aka apps - into an agile HR technology stack, protected by the strongest security in the industry.
 
-We originally built Talent App Store to make integrations with the SnapHire recruitment platform faster and easier for Java-based microservices.
+We originally built [Talent App Store](www.talentappstore.com) to make integrations with the SnapHire recruitment platform faster and easier for Java-based microservices.
 
 We quickly heard from our customers that TAS should be opened to all HR software, and should support all development platforms, and all developers, so that's what we did.
 
