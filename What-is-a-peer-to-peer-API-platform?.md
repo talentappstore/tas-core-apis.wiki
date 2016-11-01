@@ -1,15 +1,3 @@
-Why Talent App Store?
-==================
-Human resources (HR) software is a classic long tail industry. A few very large integrated talent management (ITM) suites try to cover all the bases from hire to retire. Other large players concentrate on specific areas within HR like recruitment or learning and development. And a long tail of thousands of small, agile players brings innovative solutions to every area of the HR continuum, from recruitment marketing to employment branding.
-
-While the larger players would like to offer their customers a one stop shop, they just can't keep pace with the offerings from the long tail. In many areas, it doesn't even make sense for them to do so - how could a single performance management product for example possibly be the best solution for every division of every organization in every country in the world?
-
-But the challenge facing customers wanting to adopt these exciting new niche technologies is the roadblock they encounter just beyond the demo stage -  integrating with the data and activity in the customer's production HR platforms is usually hard - really hard.
-
-Talent App Store addresses this integration challenge by providing a marketplace and platform where small, best of breed HR applications - microservices -  communicate with each other via APIs. Customers can click to assemble microservices together into a secure, working HR technology stack for recruiting, growing and managing talent. 
-
-To you, the SaaS app developer, Talent App Store provides access to a large audience of potential customers who can trial and buy your software instantly. Because Talent App Store is an integration platform, not a PaaS, you don't need to change your programming environment or the way you host or develop your application. 
-
 Hub and spoke API platforms
 =========================
 The API platforms provided by most Integrated Talent Management (ITM) suites today for integrating HR applications use the traditional hub and spoke model. Hub and spoke is a natural evolution for large applications that have added APIs to a long established product.
