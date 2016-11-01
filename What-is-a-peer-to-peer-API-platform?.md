@@ -1,3 +1,5 @@
+Talent App Store is a marketplace and platform where small, best of breed HR applications - microservices - communicate with each other via APIs.
+
 Hub and spoke API platforms
 =========================
 The API platforms provided by most Integrated Talent Management (ITM) suites today for integrating HR applications use the traditional hub and spoke model. Hub and spoke is a natural evolution for large applications that have added APIs to a long established product.
