@@ -1,5 +1,3 @@
-## How it works
-
 To the app developer, TAS works like this:
 
 [[https://github.com/talentappstore/tas-core-apis/blob/master/docs/images/multitenant.png|alt=multitenant]]
