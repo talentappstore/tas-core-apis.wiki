@@ -1,6 +1,4 @@
-## What is Talent App Store?
-
-[Talent App Store](www.talentappstore.com) is an open platform where customers can install pre-integrated Human Resources SaaS microservices - aka apps - into an agile HR technology stack, protected by the strongest security in the industry.
+[Talent App Store](www.talentappstore.com) is an open, peer to peer platform where customers can install pre-integrated Human Resources SaaS microservices - aka apps - into an agile HR technology stack, protected by the strongest security in the industry.
 
 We originally built [Talent App Store](www.talentappstore.com) to make integrations with the SnapHire recruitment platform faster and easier for Java-based microservices.
 
