@@ -1,6 +1,6 @@
 Welcome to the developer documentation for Talent App Store.
 
-[Talent App Store](http://www.talentappstore.com)  is an open, peer to peer platform where customers can install pre-integrated Human Resources SaaS microservices - aka apps - into an agile HR technology stack, protected by the strongest security in the industry.
+[Talent App Store](http://www.talentappstore.com)  is an open, peer to peer integration marketplace where customers can install pre-integrated Human Resources SaaS microservices - aka apps - into an agile HR technology stack, protected by the strongest security in the industry.
 
 [[https://github.com/talentappstore/tas-core-apis/blob/master/docs/images/choose-install-new.png]]
 
